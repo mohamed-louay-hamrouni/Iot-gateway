@@ -1,0 +1,19 @@
+# Full demo without hardware: simulated nodes -> gateway -> Mosquitto broker
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    command: mosquitto -c /mosquitto-no-auth.conf
+    ports:
+      - "1883:1883"
+
+  gateway:
+    build: .
+    depends_on:
+      - mosquitto
+    ports:
+      - "8000:8000"
+    volumes:
+      - gateway-data:/data
+
+volumes:
+  gateway-data:
